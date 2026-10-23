@@ -1,0 +1,22 @@
+name: migrar-version-antigua
+on: workflow_dispatch
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        include:
+          - { src: SoftnexusCo/appcolp-web, sha: dae12fe, dst: colpensiones_app_admin }
+          - { src: SoftnexusCo/colpensiones-api-rest, sha: f553ccb, dst: colpensiones_app_backend }
+          - { src: SoftnexusCo/app_flutter, sha: 1806558, dst: colpensiones_app_movil }
+    steps:
+      - env:
+          GH_PAT: ${{ secrets.GH_PAT }}
+          ADO_PAT: ${{ secrets.ADO_PAT }}
+        run: |
+          git clone https://x-access-token:$GH_PAT@github.com/${{ matrix.src }}.git src
+          cd src
+          AUTH=$(printf ':%s' "$ADO_PAT" | base64 -w0)
+          git -c http.extraheader="Authorization: Basic $AUTH" push \
+            https://nexura.visualstudio.com/Colpensiones/_git/${{ matrix.dst }} \
+            ${{ matrix.sha }}:refs/heads/backup

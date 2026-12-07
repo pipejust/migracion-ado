@@ -6,9 +6,9 @@ jobs:
     strategy:
       matrix:
         include:
-          - { src: SoftnexusCo/appcolp-web, sha: dae12fe, dst: colpensiones_app_admin }
-          - { src: SoftnexusCo/colpensiones-api-rest, sha: f553ccb, dst: colpensiones_app_backend }
-          - { src: SoftnexusCo/app_flutter, sha: 1806558, dst: colpensiones_app_movil }
+          - { src: SoftnexusCo/appcolp-web, sha: 455944a, dst: colpensiones_app_admin }
+          - { src: SoftnexusCo/colpensiones-api-rest, sha: c350575, dst: colpensiones_app_backend }
+          - { src: SoftnexusCo/app_flutter, sha: 85cf956, dst: colpensiones_app_movil }
     steps:
       - env:
           GH_PAT: ${{ secrets.GH_PAT }}
